@@ -1,0 +1,23 @@
+# Ekstraklasa 2026/27 - 18 druzyn.
+# Wartosci ELO sa przykladowe (szacunkowe). Aktualne mozna wziac z http://clubelo.com/POL
+# Liczy sie tylko roznica ELO miedzy druzynami.
+# homeBonus - dodatkowa sila w meczach u siebie (ponad 65 ELO wspolne dla calej ligi).
+name;elo;homeBonus
+Lech Poznan;1575;10
+Legia Warszawa;1550;10
+Rakow Czestochowa;1535;0
+Jagiellonia Bialystok;1530;15
+Gornik Zabrze;1505;10
+Pogon Szczecin;1500;10
+Wisla Krakow;1470;40
+Piast Gliwice;1465;0
+GKS Katowice;1460;10
+Zaglebie Lubin;1455;0
+Widzew Lodz;1455;15
+Motor Lublin;1445;10
+Cracovia;1445;0
+Korona Kielce;1435;15
+Radomiak Radom;1430;0
+Slask Wroclaw;1425;0
+Wisla Plock;1420;10
+Wieczysta Krakow;1405;0
