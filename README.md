@@ -1,7 +1,7 @@
 # Symulacja ligi piłkarskiej
 
 Projekt zaliczeniowy z przedmiotu Nowoczesny C++ w Programowaniu Funkcyjnym i Obiektowym.
-Autorzy: Iga Bebak, Zofia Nowicka, Hubert Wiktorowicz (grupa 2)
+Autorzy: Iga Bebak, Zofia Nowicka, Hubert Wiktorowicz 
 
 Program symuluje cały sezon Ekstraklasy (każdy z każdym, u siebie i na wyjeździe).
 Powtarza to wiele razy i podaje, z jakim prawdopodobieństwem każda drużyna zajmie
