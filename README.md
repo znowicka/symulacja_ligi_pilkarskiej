@@ -1,58 +1,52 @@
-# Symulacja ligi piłkarskiej (Ekstraklasa)
+# Symulacja ligi piłkarskiej
 
-Projekt zaliczeniowy z przedmiotu „Nowoczesny C++ w programowaniu funkcyjnym i obiektowym”.
-
-Autorzy (gr. 2): Iga Bebak, Zofia Nowicka, Hubert Wiktorowicz
+Projekt zaliczeniowy z przedmiotu Nowoczesny C++ w Programowaniu Funkcyjnym i Obiektowym.
+Autorzy: Iga Bebak, Zofia Nowicka, Hubert Wiktorowicz (grupa 2)
 
 Program symuluje cały sezon Ekstraklasy (każdy z każdym, u siebie i na wyjeździe).
 Powtarza to wiele razy i podaje, z jakim prawdopodobieństwem każda drużyna zajmie
 każde miejsce w tabeli (tablica 18 × 18) oraz jaka jest szansa na spadek.
 
-
 ## Jak zbudować
 
-Potrzebny jest CMake i kompilator C++23 (np. g++ 13+ lub Visual Studio 2022).
-Projekt nie używa zewnętrznych bibliotek.
+Do zbudowania projektu potrzebny jest CMake i kompilator obsługujący C++23
+(sprawdzaliśmy na Visual Studio 2022 i g++ 13). Nie są potrzebne żadne dodatkowe biblioteki.
 
-W folderze projektu:
+W folderze projektu wpisujemy:
 
 ```
 cmake -S . -B build
 cmake --build build --config Release
 ```
 
-Na Windows z g++ z MSYS2 w pierwszym poleceniu trzeba podać generator:
-`cmake -S . -B build -G "MinGW Makefiles"`.
+Jeśli używamy g++ z MSYS2 na Windowsie, w pierwszym poleceniu trzeba dodać -G "MinGW Makefiles".
 
-Program pojawi się w `build/` (przy Visual Studio w `build/Release/`).
-
-Projekt można też otworzyć w Visual Studio 2022 (Plik → Otwórz → Folder…)
-albo w VS Code z rozszerzeniem CMake Tools.
+Projekt można też otworzyć w Visual Studio 2022 albo w VS Code z rozszerzeniem CMake Tools.
 
 ## Jak uruchomić
 
 ```
-league_simulation <plik_druzyn.csv> [liczba_symulacji] [seed]
+league_simulation plik_z_druzynami [liczba_symulacji] [seed]
 ```
 
-- `plik_druzyn.csv` – plik z drużynami (wymagany), u nas `data/ekstraklasa_2026_27.csv`,
-- `liczba_symulacji` – ile razy powtórzyć sezon (domyślnie 100000),
-- `seed` – liczba startowa losowania; ten sam seed daje ten sam wynik (domyślnie losowy).
+- plik_druzyn.csv – plik z drużynami (wymagany), u nas data/ekstraklasa_2026_27.csv,
+- liczba_symulacji` – ile razy powtórzyć sezon (domyślnie 100000),
+- seed – liczba startowa losowania; ten sam seed daje ten sam wynik (domyślnie losowy).
 
-Przykład (uruchamiać z folderu projektu):
+Przykład:
 
 ```
-./build/league_simulation data/ekstraklasa_2026_27.csv 100000 2026
+build\league_simulation.exe data\ekstraklasa_2026_27.csv 100000 2026
 ```
 
-Na Windows: `build\league_simulation.exe data\ekstraklasa_2026_27.csv 100000 2026`.
+(przy Visual Studio program jest w folderze build\Release)
 
-Program wypisuje tabelę jednego przykładowego sezonu, a potem tablicę prawdopodobieństw [%].
+Program najpierw pokazuje tabelę jednego przykładowego sezonu, a potem tablicę prawdopodobieństw w procentach.
 
 ## Plik wejściowy
 
-Przykładowe dane: `data/ekstraklasa_2026_27.csv`. Kolumny oddzielone średnikiem,
-linie zaczynające się od `#` to komentarze.
+Dane drużyn są w pliku data/ekstraklasa_2026_27.csv. W każdym wierszu jest nazwa drużyny,
+jej ranking ELO i dodatkowy bonus za grę u siebie, oddzielone średnikami:
 
 ```
 name;elo;homeBonus
@@ -60,29 +54,24 @@ Lech Poznan;1575;10
 Wisla Krakow;1470;40
 ```
 
-- `name` – nazwa drużyny,
-- `elo` – siła drużyny w rankingu ELO,
-- `homeBonus` – dodatkowa siła w meczach u siebie.
-
-Wartości ELO są przykładowe (aktualne: http://clubelo.com/POL).
+Linie zaczynające się od # są komentarzami i program je pomija.
+Wartości ELO są przybliżone, aktualne można znaleźć na stronie clubelo.com.
 
 ## Jak działa symulacja
 
-- Gospodarz dostaje +65 ELO za grę u siebie oraz swój `homeBonus`.
-- Mecz jest podzielony na 6 kwadransów. W każdym kwadransie drużyna może strzelić gola –
-  im większa przewaga ELO, tym większa szansa. Możliwy jest wynik 0:0.
-- Wygrana to 3 pkt, remis 1 pkt. O miejscu decydują punkty, potem różnica bramek, potem bramki zdobyte.
-- Sezon jest powtarzany wiele razy, a program liczy, jak często drużyna zajęła dane miejsce.
+Każdy mecz jest podzielony na 6 kwadransów. W każdym kwadransie obie drużyny mogą strzelić gola,
+a szansa zależy od różnicy w rankingu ELO. Gospodarz dostaje dodatkowe punkty za grę u siebie.
+Dzięki temu symulujemy nie tylko kto wygrał, ale też dokładny wynik (0:0 też może się zdarzyć).
 
-## Pliki
+Za wygraną drużyna dostaje 3 punkty, za remis 1. Przy równej liczbie punktów decyduje
+różnica bramek, a potem liczba strzelonych goli.
 
-- `src/Team.hpp` - struktury drużyny, wyniku meczu i wiersza tabeli,
-- `src/FileReader.hpp/.cpp` - wczytywanie drużyn z pliku,
-- `src/League.hpp/.cpp` - symulacja meczu, sezonu i wielu sezonów,
-- `src/main.cpp` - obsługa argumentów i uruchomienie programu,
-- `data/` - przykładowe dane.
+## Struktura kodu
 
-## Nazewnictwo
+- Team.hpp - struktury drużyny, wyniku meczu i wiersza tabeli
+- FileReader - wczytywanie drużyn z pliku
+- League - symulacja meczu, sezonu i wielu sezonów
+- main.cpp - obsługa parametrów i uruchomienie
 
-Typy (`struct`, `class`) - PascalCase, np. `MatchResult`.
-Funkcje i zmienne - camelCase, np. `simulateMatch()`, `homeTeamIndex`. Nazwy są opisowe.
+Nazwy typów piszemy z wielkiej litery (np. MatchResult), a funkcje i zmienne w stylu camelCase
+(np. simulateMatch, homeTeamIndex).
